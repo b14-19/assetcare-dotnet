@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AssetCare — industrial maintenance operations demo">
+  <title>AssetCare | Maintenance Operations</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="brandmark" aria-hidden="true">A</span><span>AssetCare<small>MAINTENANCE OS</small></span></a>
+    <div class="workspace">DEMO WORKSPACE</div>
+    <nav aria-label="Main navigation">
+      <button class="nav active" data-page="overview"><span aria-hidden="true">◈</span> Overview</button>
+      <button class="nav" data-page="assets"><span aria-hidden="true">▤</span> Asset directory</button>
+      <button class="nav" data-page="orders"><span aria-hidden="true">☷</span> Work orders</button>
+    </nav>
+    <div class="side-footer"><div class="status-dot"></div><span>Portfolio demo<br><small>Synthetic equipment data</small></span></div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <div><small>OPERATIONS / MAINTENANCE</small><h1 id="page-title">Overview</h1></div>
+      <div class="top-actions"><span class="live" id="api-status"><i></i> Connecting…</span><button class="primary" id="new-order">＋ New work order</button></div>
+    </header>
+    <p id="error" role="alert" class="notice error" hidden></p>
+    <section id="overview" class="view">
+      <div class="intro"><div><span class="kicker">MAINTENANCE INTELLIGENCE</span><h2>Keep equipment ready.</h2><p>Track asset health, coordinate service activity and prioritize upcoming maintenance.</p></div><div class="hero-number"><span>WORKSPACE</span><strong>03</strong><span>Demo facilities</span></div></div>
+      <div class="metrics" id="metrics"></div>
+      <div class="dashboard-grid"><article class="panel"><div class="panel-heading"><div><span class="kicker">ASSET HEALTH</span><h3>Equipment status</h3></div><button class="text-btn" data-page="assets">View directory →</button></div><div id="health" class="chart"></div></article>
+      <article class="panel"><div class="panel-heading"><div><span class="kicker">WORK ORDER PIPELINE</span><h3>Maintenance activity</h3></div><button class="text-btn" data-page="orders">View orders →</button></div><div id="flow" class="chart"></div></article></div>
+      <article class="panel"><div class="panel-heading"><div><span class="kicker">PLANNING</span><h3>Upcoming service</h3></div><span class="subtle">Next scheduled equipment checks</span></div><div id="upcoming"></div></article>
+    </section>
+    <section id="assets" class="view" hidden>
+      <div class="section-intro"><div><h2>Asset directory</h2><p>Manage industrial equipment and review service status.</p></div><button class="primary" id="new-asset">＋ Add asset</button></div>
+      <article class="panel"><div class="filters"><label>Search<input type="search" id="asset-query" placeholder="Equipment, code or facility"></label><label>Status<select id="asset-status"><option value="">All statuses</option><option>Operational</option><option>Maintenance</option><option>Offline</option></select></label><span class="subtle" id="asset-count"></span></div><div class="table-wrap"><table><thead><tr><th>Asset</th><th>Location</th><th>Status</th><th>Next service</th><th>Actions</th></tr></thead><tbody id="asset-rows"></tbody></table></div></article>
+    </section>
+    <section id="orders" class="view" hidden>
+      <div class="section-intro"><div><h2>Work orders</h2><p>Assign service tasks and move work through a validated lifecycle.</p></div><button class="primary" id="new-order-secondary">＋ New work order</button></div>
+      <article class="panel"><div class="filters"><label>Search<input type="search" id="order-query" placeholder="Task, equipment or assignee"></label><label>Status<select id="order-status"><option value="">All statuses</option><option>Open</option><option>In progress</option><option>Completed</option></select></label><label>Priority<select id="order-priority"><option value="">All priorities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select></label><span class="subtle" id="order-count"></span></div><div class="table-wrap"><table><thead><tr><th>Work order</th><th>Assignee</th><th>Priority</th><th>Status</th><th>Due date</th><th>Action</th></tr></thead><tbody id="order-rows"></tbody></table></div></article>
+    </section>
+    <footer>AssetCare · ASP.NET Core 8 · A fictional portfolio demonstration</footer>
+  </main>
+  <dialog id="editor"><form id="editor-form"><div class="dialog-head"><div><span class="kicker">ASSETCARE WORKSPACE</span><h2 id="dialog-title"></h2></div><button class="icon-btn" type="button" id="close-dialog" aria-label="Close">✕</button></div><div id="form-fields"></div><p class="error" id="form-error" role="alert" hidden></p><div class="dialog-actions"><button class="secondary" type="button" id="cancel-edit">Cancel</button><button class="primary" type="submit" id="submit-edit">Save changes</button></div></form></dialog>
+  <div id="toast" role="status" class="toast" hidden></div>
+</body></html>

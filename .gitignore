@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+**/data/
+.sdk/
+*.user
+*.log
+*.tmp
+.vs/
+.dotnet-home/
